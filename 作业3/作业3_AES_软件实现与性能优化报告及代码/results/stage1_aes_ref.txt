@@ -1,0 +1,20 @@
+./build/test_aes_ref
+========================================
+ AES-128 reference implementation test
+========================================
+Key:                  000102030405060708090a0b0c0d0e0f
+Plaintext:            00112233445566778899aabbccddeeff
+Round key 1:          d6aa74fdd2af72fadaa678f1d6ab76fe
+Round key 10:         13111d7fe3944a17f307a78b4d2b30c5
+[PASS] AES-128 round key 1
+[PASS] AES-128 round key 10
+Expected ciphertext:  69c4e0d86a7b0430d8cdb78070b4c55a
+Actual ciphertext:    69c4e0d86a7b0430d8cdb78070b4c55a
+[PASS] AES-128 encryption vector
+Recovered plaintext:  00112233445566778899aabbccddeeff
+[PASS] AES-128 decryption round trip
+[PASS] AES-128 in-place encryption
+[PASS] AES-128 in-place decryption
+----------------------------------------
+[PASS] All AES-128 reference tests passed.
+[PASS] No AES-NI or PCLMULQDQ instruction detected.

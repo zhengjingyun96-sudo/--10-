@@ -1,0 +1,16 @@
+==============================================================================
+AES-128 REF vs T-table vs Shuffle aggregate benchmark
+==============================================================================
+Benchmark files: 5
+
+Implementation          Median MiB/s     Median ns/block      Median speedup
+AES-REF                       58.651             260.161              1.000x
+AES-TTABLE                   309.166              49.355              5.271x
+AES-SHUFFLE                   72.227             211.260              1.232x
+
+Individual Shuffle speedups:
+  Run 1: 1.224x
+  Run 2: 1.232x
+  Run 3: 1.233x
+  Run 4: 1.235x
+  Run 5: 1.225x

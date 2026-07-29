@@ -1,0 +1,31 @@
+AES-CTR 性能分析
+
+1. 16 字节消息
+   CTR-AESNI-1WAY 最快，吞吐率约 1065.834 MiB/s。
+   4-way 和 8-way 无法充分利用并行分组，且存在额外调度开销。
+
+2. 64 字节消息
+   CTR-AESNI-4WAY 最快，吞吐率约 1434.297 MiB/s。
+   64 字节正好对应 4 个 AES 分组。
+
+3. 256 字节以上消息
+   CTR-AESNI-4WAY 始终优于当前 8-way 实现。
+
+4. 8 MiB 消息
+   CTR-REF         : 58.058 MiB/s
+   CTR-TTABLE      : 264.843 MiB/s
+   CTR-AESNI-1WAY  : 657.550 MiB/s
+   CTR-AESNI-4WAY  : 1560.236 MiB/s
+   CTR-AESNI-8WAY  : 1283.736 MiB/s
+
+5. 最佳实现
+   当前 CTR 大消息最佳实现是 AES-NI 4-way，
+   相对基础实现加速约 26.887 倍。
+
+6. 8-way 性能下降的可能原因
+   - 每批构造 8 个计数器分组；
+   - 多次 memcpy；
+   - 标量计数器递增；
+   - 标量密钥流异或；
+   - 栈上临时数组的加载和存储；
+   - 8 条状态链增加寄存器压力。

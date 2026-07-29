@@ -1,0 +1,3 @@
+implementation,data_bytes,samples,median_seconds,mib_per_second,ns_per_block,speedup_vs_reference
+AES-REF,8388608,15,0.135571630,59.009,258.582,1.000
+AES-TTABLE,8388608,15,0.025969485,308.054,49.533,5.220

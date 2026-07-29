@@ -1,0 +1,17 @@
+======================================================================================
+AES-128 software and AES-NI aggregate benchmark
+======================================================================================
+Benchmark files: 5
+
+Implementation            Median MiB/s       Median ns/block       Median speedup
+AES-REF                         59.128               258.064               1.000x
+AES-TTABLE                     309.840                49.247               5.239x
+AES-SHUFFLE                     72.392               210.780               1.224x
+AES-NI-1WAY                   6422.376                 2.376             108.467x
+AES-NI-4WAY                   9691.754                 1.574             163.763x
+AES-NI-8WAY                  10150.945                 1.503             171.678x
+
+AES-NI speedups by run:
+  AES-NI-1WAY   : 108.467x, 108.807x, 108.433x, 108.295x, 115.365x
+  AES-NI-4WAY   : 163.683x, 163.983x, 163.528x, 163.763x, 166.352x
+  AES-NI-8WAY   : 171.066x, 172.252x, 172.596x, 171.678x, 171.546x

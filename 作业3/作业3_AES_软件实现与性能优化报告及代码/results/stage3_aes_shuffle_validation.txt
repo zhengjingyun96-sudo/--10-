@@ -1,0 +1,23 @@
+===== AES SHUFFLE TEST =====
+========================================
+ AES-128 Shuffle/PSHUFB test
+========================================
+Key:                    000102030405060708090a0b0c0d0e0f
+Plaintext:              00112233445566778899aabbccddeeff
+Expected ciphertext:    69c4e0d86a7b0430d8cdb78070b4c55a
+Shuffle ciphertext:     69c4e0d86a7b0430d8cdb78070b4c55a
+[PASS] Shuffle standard vector
+[PASS] 10000 Shuffle differential tests passed.
+[PASS] Shuffle in-place encryption
+----------------------------------------
+[PASS] All AES Shuffle tests passed.
+
+===== INSTRUCTION CHECK =====
+[PASS] PSHUFB detected.
+[PASS] No AES-NI/PCLMULQDQ detected.
+
+===== COMPILER =====
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+
+===== DATE =====
+2026-07-24T10:28:34+08:00

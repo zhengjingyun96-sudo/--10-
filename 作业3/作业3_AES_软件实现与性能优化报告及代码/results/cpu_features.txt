@@ -1,0 +1,15 @@
+========================================
+ CPU cryptographic feature inspection
+========================================
+ssse3          : supported
+aes            : supported
+pclmulqdq      : supported
+avx            : supported
+avx2           : supported
+vaes           : supported
+vpclmulqdq     : supported
+avx512f        : supported
+avx512vl       : supported
+
+Logical processors: 8
+

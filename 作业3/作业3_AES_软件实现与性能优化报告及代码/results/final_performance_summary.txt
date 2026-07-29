@@ -1,0 +1,67 @@
+============================================================
+作业3：AES 对称密码软件优化实验最终性能摘要
+============================================================
+
+一、AES-128 内核性能
+
+AES-REF          :    59.128 MiB/s，基准 1.000x
+AES-TTABLE       :   309.840 MiB/s，加速 5.239x
+AES-SHUFFLE      :    72.392 MiB/s，加速 1.224x
+AES-NI-1WAY      :  6422.376 MiB/s，加速 108.467x
+AES-NI-4WAY      :  9691.754 MiB/s，加速 163.763x
+AES-NI-8WAY      : 10150.945 MiB/s，加速 171.678x
+
+结论：
+AES-NI 8-way 在纯 AES 独立分组测试中性能最佳，吞吐率约
+10 GiB/s。T-table 相比参考实现获得约 5.24 倍加速；
+Shuffle 版本受标量 S-box 限制，仅获得约 1.22 倍加速。
+
+二、CTR 模式，8 MiB 消息
+
+CTR-REF          :   58.058 MiB/s
+CTR-TTABLE       :  264.843 MiB/s，4.561x
+CTR-AESNI-1WAY   :  657.550 MiB/s，11.331x
+CTR-AESNI-4WAY   : 1560.236 MiB/s，26.887x
+CTR-AESNI-8WAY   : 1283.736 MiB/s，22.122x
+
+结论：
+CTR 模式下 AES-NI 4-way 性能最佳。8-way 版本受到计数器构造、
+临时数组、标量异或和寄存器压力影响，低于 4-way 版本。
+
+三、GCM 模式，8 MiB 消息
+
+GCM-REF-GHASH    : 10.502 MiB/s
+GCM-PCLMUL       : 18.260 MiB/s，1.739x
+
+结论：
+PCLMULQDQ 将 GHASH 性能提升约 1.74 倍。当前实现为了保证正确性，
+在 PCLMUL 无进位乘法后使用明确的逐位多项式约减，因此绝对性能
+仍有进一步优化空间。
+
+四、XTS 加密，8 MiB 消息
+
+XTS-REF-ENC      :  43.618 MiB/s
+XTS-AESNI-ENC    : 547.152 MiB/s，12.568x
+
+五、XTS 解密，8 MiB 消息
+
+XTS-REF-DEC      :   3.638 MiB/s
+XTS-AESNI-DEC    : 545.364 MiB/s，149.959x
+
+结论：
+AES-NI 显著提升 XTS 加解密性能。基础解密实现采用未优化的参考
+AES 逆变换，因此与 AES-NI 解密之间差距较大。所有 XTS 结果均已
+通过 OpenSSL AES-128-XTS 差分验证，包括 ciphertext stealing。
+
+六、正确性验证
+
+- AES NIST 标准向量通过；
+- T-table 与参考实现随机差分通过；
+- Shuffle 与参考实现随机差分通过；
+- AES-NI 与参考实现随机差分通过；
+- CTR NIST 标准向量和随机差分通过；
+- GCM 标准向量、AAD、非整块和标签篡改测试通过；
+- PCLMUL GHASH 10000 组直接差分测试通过；
+- PCLMUL GCM 1000 组随机差分测试通过；
+- XTS 与 OpenSSL 1000 组随机差分测试通过；
+- XTS ciphertext stealing 和原地加解密通过。

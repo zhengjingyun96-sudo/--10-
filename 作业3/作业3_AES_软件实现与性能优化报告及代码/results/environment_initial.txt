@@ -1,0 +1,61 @@
+===== DATE =====
+2026年 07月 24日 星期五 09:37:34 CST
+===== OS =====
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+===== KERNEL =====
+Linux dsw-463516-7444794849-x2b8p 5.10.134-18.0.11.lifsea8.x86_64 #1 SMP Tue May 19 22:03:35 CST 2026 x86_64 x86_64 x86_64 GNU/Linux
+===== CPU =====
+架构：                              x86_64
+CPU 运行模式：                      32-bit, 64-bit
+Address sizes:                      46 bits physical, 57 bits virtual
+字节序：                            Little Endian
+CPU:                                8
+在线 CPU 列表：                     0-7
+厂商 ID：                           GenuineIntel
+型号名称：                          Intel(R) Xeon(R) Platinum 8369B CPU @ 2.90GHz
+CPU 系列：                          6
+型号：                              106
+每个核的线程数：                    2
+每个座的核数：                      4
+座：                                1
+步进：                              6
+BogoMIPS：                          5799.98
+标记：                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault invpcid_single ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves wbnoinvd arat avx512vbmi pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities
+超管理器厂商：                      KVM
+虚拟化类型：                        完全
+L1d 缓存：                          192 KiB (4 instances)
+L1i 缓存：                          128 KiB (4 instances)
+L2 缓存：                           5 MiB (4 instances)
+L3 缓存：                           48 MiB (1 instance)
+NUMA 节点：                         1
+NUMA 节点0 CPU：                    0-7
+Vulnerability Itlb multihit:        Not affected
+Vulnerability L1tf:                 Not affected
+Vulnerability Mds:                  Not affected
+Vulnerability Meltdown:             Not affected
+Vulnerability Mmio stale data:      Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Retbleed:             Not affected
+Vulnerability Spec rstack overflow: Not affected
+Vulnerability Spec store bypass:    Vulnerable
+Vulnerability Spectre v1:           Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:           Mitigation; Enhanced / Automatic IBRS, RSB filling, PBRSB-eIBRS SW sequence
+Vulnerability Srbds:                Not affected
+Vulnerability Tsx async abort:      Not affected
+===== GCC =====
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+===== CLANG =====

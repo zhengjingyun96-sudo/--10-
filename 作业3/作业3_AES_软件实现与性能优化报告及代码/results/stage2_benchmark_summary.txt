@@ -1,0 +1,15 @@
+========================================================================
+AES-128 reference vs T-table aggregate benchmark
+========================================================================
+Benchmark files: 5
+
+Implementation      Median MiB/s     Median ns/block    Median speedup
+AES-REF                   59.049             258.407            1.000x
+AES-TTABLE               309.314              49.331            5.235x
+
+Individual T-table speedups:
+  Run 1: 5.235x
+  Run 2: 5.220x
+  Run 3: 5.242x
+  Run 4: 5.233x
+  Run 5: 5.241x

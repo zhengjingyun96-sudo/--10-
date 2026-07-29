@@ -1,0 +1,9 @@
+CPU runtime feature detection
+-----------------------------
+SSSE3       : yes
+AES-NI      : yes
+PCLMULQDQ   : yes
+AVX         : yes
+AVX2        : yes
+VAES        : yes
+VPCLMULQDQ  : yes

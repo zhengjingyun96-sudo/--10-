@@ -1,0 +1,417 @@
+============================================================
+AES optimization assignment final verification
+============================================================
+
+------------------------------------------------------------
+Running: make test-ref
+------------------------------------------------------------
+mkdir -p build
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O2 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c src/aes_ref.c \
+	-o build/aes_ref.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O2 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c tests/test_aes_ref.c \
+	-o build/test_aes_ref.o
+gcc \
+	build/aes_ref.o \
+	build/test_aes_ref.o \
+	-o build/test_aes_ref
+./build/test_aes_ref
+========================================
+ AES-128 reference implementation test
+========================================
+Key:                  000102030405060708090a0b0c0d0e0f
+Plaintext:            00112233445566778899aabbccddeeff
+Round key 1:          d6aa74fdd2af72fadaa678f1d6ab76fe
+Round key 10:         13111d7fe3944a17f307a78b4d2b30c5
+[PASS] AES-128 round key 1
+[PASS] AES-128 round key 10
+Expected ciphertext:  69c4e0d86a7b0430d8cdb78070b4c55a
+Actual ciphertext:    69c4e0d86a7b0430d8cdb78070b4c55a
+[PASS] AES-128 encryption vector
+Recovered plaintext:  00112233445566778899aabbccddeeff
+[PASS] AES-128 decryption round trip
+[PASS] AES-128 in-place encryption
+[PASS] AES-128 in-place decryption
+----------------------------------------
+[PASS] All AES-128 reference tests passed.
+
+------------------------------------------------------------
+Running: make inspect-ref
+------------------------------------------------------------
+[PASS] No AES-NI or PCLMULQDQ instruction detected.
+
+------------------------------------------------------------
+Running: make test-ttable
+------------------------------------------------------------
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -mno-aes -mno-pclmul \
+	-c src/aes_ttable.c \
+	-o build/aes_ttable.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -mno-aes -mno-pclmul \
+	-c tests/test_aes_ttable.c \
+	-o build/test_aes_ttable.o
+gcc \
+	build/aes_ref.o \
+	build/aes_ttable.o \
+	build/test_aes_ttable.o \
+	-o build/test_aes_ttable
+./build/test_aes_ttable
+========================================
+ AES-128 T-table implementation test
+========================================
+Key:                    000102030405060708090a0b0c0d0e0f
+Plaintext:              00112233445566778899aabbccddeeff
+Expected ciphertext:    69c4e0d86a7b0430d8cdb78070b4c55a
+T-table ciphertext:     69c4e0d86a7b0430d8cdb78070b4c55a
+[PASS] T-table standard vector
+[PASS] 10000 T-table differential tests passed.
+----------------------------------------
+[PASS] All AES T-table tests passed.
+
+------------------------------------------------------------
+Running: make inspect-ttable
+------------------------------------------------------------
+[PASS] T-table version contains no AES-NI or PCLMULQDQ.
+
+------------------------------------------------------------
+Running: make test-shuffle
+------------------------------------------------------------
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mssse3 -mno-aes -mno-pclmul \
+	-c src/aes_shuffle.c \
+	-o build/aes_shuffle.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mssse3 -mno-aes -mno-pclmul \
+	-c tests/test_aes_shuffle.c \
+	-o build/test_aes_shuffle.o
+gcc \
+	build/aes_ref.o \
+	build/aes_ttable.o \
+	build/aes_shuffle.o \
+	build/test_aes_shuffle.o \
+	-o build/test_aes_shuffle
+./build/test_aes_shuffle
+========================================
+ AES-128 Shuffle/PSHUFB test
+========================================
+Key:                    000102030405060708090a0b0c0d0e0f
+Plaintext:              00112233445566778899aabbccddeeff
+Expected ciphertext:    69c4e0d86a7b0430d8cdb78070b4c55a
+Shuffle ciphertext:     69c4e0d86a7b0430d8cdb78070b4c55a
+[PASS] Shuffle standard vector
+[PASS] 10000 Shuffle differential tests passed.
+[PASS] Shuffle in-place encryption
+----------------------------------------
+[PASS] All AES Shuffle tests passed.
+
+------------------------------------------------------------
+Running: make inspect-shuffle
+------------------------------------------------------------
+[PASS] PSHUFB instruction detected.
+[PASS] No AES-NI or PCLMULQDQ detected.
+
+------------------------------------------------------------
+Running: make test-aesni
+------------------------------------------------------------
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -msse2 -mno-avx -mno-pclmul \
+	-c src/aes_aesni.c \
+	-o build/aes_aesni.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -msse2 -mno-avx -mno-pclmul \
+	-c tests/test_aes_aesni.c \
+	-o build/test_aes_aesni.o
+gcc \
+	build/aes_ref.o \
+	build/aes_aesni.o \
+	build/test_aes_aesni.o \
+	-o build/test_aes_aesni
+./build/test_aes_aesni
+========================================
+ AES-128 AES-NI implementation test
+========================================
+Key:                     000102030405060708090a0b0c0d0e0f
+Plaintext:               00112233445566778899aabbccddeeff
+Expected ciphertext:     69c4e0d86a7b0430d8cdb78070b4c55a
+AES-NI ciphertext:       69c4e0d86a7b0430d8cdb78070b4c55a
+Recovered plaintext:     00112233445566778899aabbccddeeff
+[PASS] AES-NI key schedule
+[PASS] AES-NI standard encryption vector
+[PASS] AES-NI standard decryption vector
+[PASS] 10000 AES-NI differential tests passed.
+[PASS] AES-NI 4-way encryption
+[PASS] AES-NI 8-way encryption
+[PASS] AES-NI 8-way in-place encryption
+----------------------------------------
+[PASS] All AES-NI tests passed.
+
+------------------------------------------------------------
+Running: make inspect-aesni
+------------------------------------------------------------
+[PASS] aeskeygenassist detected.
+[PASS] aesimc detected.
+[PASS] aesenc detected.
+[PASS] aesenclast detected.
+[PASS] aesdec detected.
+[PASS] aesdeclast detected.
+[PASS] No VAES or PCLMULQDQ detected.
+
+------------------------------------------------------------
+Running: make test-ctr
+------------------------------------------------------------
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c src/aes_ctr.c \
+	-o build/aes_ctr.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c tests/test_aes_ctr.c \
+	-o build/test_aes_ctr.o
+gcc \
+	build/aes_ref.o \
+	build/aes_ttable.o \
+	build/aes_aesni.o \
+	build/aes_ctr.o \
+	build/test_aes_ctr.o \
+	-o build/test_aes_ctr
+./build/test_aes_ctr
+========================================
+ AES-128 CTR mode implementation test
+========================================
+Key:                     2b7e151628aed2a6abf7158809cf4f3c
+Initial counter:         f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff
+Expected block 1:        874d6191b620e3261bef6864990db6ce
+Actual block 1:          874d6191b620e3261bef6864990db6ce
+[PASS] AES-CTR standard vector
+[PASS] AES-CTR standard decryption
+[PASS] 1000 CTR random differential tests passed.
+[PASS] CTR in-place encryption/decryption
+[PASS] CTR 128-bit counter carry
+----------------------------------------
+[PASS] All AES-CTR tests passed.
+
+------------------------------------------------------------
+Running: make inspect-ctr
+------------------------------------------------------------
+[PASS] AESENC detected in CTR implementation.
+[PASS] No VAES or PCLMULQDQ detected.
+
+------------------------------------------------------------
+Running: make test-gcm-ref
+------------------------------------------------------------
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -msse2 -mno-avx -mno-pclmul \
+	-c src/aes_gcm_ref.c \
+	-o build/aes_gcm_ref.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -msse2 -mno-avx -mno-pclmul \
+	-c tests/test_aes_gcm_ref.c \
+	-o build/test_aes_gcm_ref.o
+gcc \
+	build/aes_aesni.o \
+	build/aes_gcm_ref.o \
+	build/test_aes_gcm_ref.o \
+	-o build/test_aes_gcm_ref
+./build/test_aes_gcm_ref
+========================================
+ AES-128-GCM reference GHASH test
+========================================
+Empty expected tag:     58e2fccefa7e3061367f1d57a4e7455a
+Empty actual tag:       58e2fccefa7e3061367f1d57a4e7455a
+[PASS] GCM empty plaintext vector
+Expected ciphertext:    0388dace60b6a392f328c2b971b2fe78
+Actual ciphertext:      0388dace60b6a392f328c2b971b2fe78
+Expected tag:           ab6e47d42cec13bdf53a67b21257bddf
+Actual tag:             ab6e47d42cec13bdf53a67b21257bddf
+[PASS] GCM single-block vector
+[PASS] GCM single-block decryption
+[PASS] GCM AAD/partial vector
+[PASS] GCM AAD/partial decryption
+[PASS] 500 GCM random round-trip tests passed.
+[PASS] GCM modified-tag rejection
+[PASS] GCM plaintext cleared on failure
+----------------------------------------
+[PASS] All reference GCM tests passed.
+
+------------------------------------------------------------
+Running: make inspect-gcm-ref
+------------------------------------------------------------
+[PASS] AESENC detected.
+[PASS] No PCLMULQDQ detected in reference GHASH.
+
+------------------------------------------------------------
+Running: make test-ghash-pclmul
+------------------------------------------------------------
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -mpclmul -mssse3 -mno-avx \
+	-c src/aes_gcm_pclmul.c \
+	-o build/aes_gcm_pclmul.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -mpclmul -mssse3 -mno-avx \
+	-c tests/test_ghash_pclmul.c \
+	-o build/test_ghash_pclmul.o
+gcc \
+	build/aes_aesni.o \
+	build/aes_gcm_pclmul.o \
+	build/test_ghash_pclmul.o \
+	-o build/test_ghash_pclmul
+./build/test_ghash_pclmul
+========================================
+ Direct GHASH PCLMUL multiplication test
+========================================
+Expected:             5e2ec746917062882c85b0685353deb7
+Reference:            5e2ec746917062882c85b0685353deb7
+PCLMUL:               5e2ec746917062882c85b0685353deb7
+[PASS] GHASH known multiply vector
+[PASS] 10000 direct GHASH differential tests passed.
+----------------------------------------
+[PASS] All direct GHASH tests passed.
+
+------------------------------------------------------------
+Running: make inspect-ghash-pclmul
+------------------------------------------------------------
+[PASS] PCLMULQDQ detected in direct GHASH test.
+
+------------------------------------------------------------
+Running: make test-gcm-pclmul
+------------------------------------------------------------
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -mpclmul -mssse3 -mno-avx \
+	-c tests/test_aes_gcm_pclmul.c \
+	-o build/test_aes_gcm_pclmul.o
+gcc \
+	build/aes_aesni.o \
+	build/aes_gcm_ref.o \
+	build/aes_gcm_pclmul.o \
+	build/test_aes_gcm_pclmul.o \
+	-o build/test_aes_gcm_pclmul
+./build/test_aes_gcm_pclmul
+========================================
+ AES-128-GCM PCLMULQDQ test
+========================================
+[PASS] PCLMUL GCM empty vector
+[PASS] PCLMUL GCM single-block vector
+[PASS] PCLMUL GCM single-block decrypt
+[PASS] 1000 PCLMUL GCM differential tests passed.
+[PASS] PCLMUL GCM rejects modified tag
+[PASS] PCLMUL GCM clears failed plaintext
+----------------------------------------
+[PASS] All PCLMUL GCM tests passed.
+
+------------------------------------------------------------
+Running: make inspect-gcm-pclmul
+------------------------------------------------------------
+[PASS] PCLMULQDQ detected.
+[PASS] PSHUFB detected.
+[PASS] AESENC detected.
+[PASS] No VAES or VPCLMUL detected.
+
+------------------------------------------------------------
+Running: make test-xts
+------------------------------------------------------------
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -msse2 -mno-avx -mno-pclmul \
+	-c src/aes_xts.c \
+	-o build/aes_xts.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -msse2 -mno-avx -mno-pclmul \
+	-c tests/test_aes_xts.c \
+	-o build/test_aes_xts.o
+gcc \
+	build/aes_ref.o \
+	build/aes_aesni.o \
+	build/aes_xts.o \
+	build/test_aes_xts.o \
+	-lcrypto \
+	-o build/test_aes_xts
+./build/test_aes_xts
+========================================
+ AES-128-XTS implementation test
+========================================
+Key:                    000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+Tweak:                  00000000000000000000000000000000
+Plaintext block 1:      101112131415161718191a1b1c1d1e1f
+Ciphertext block 1:     274106cc9f07f16160685dc0305e1ee2
+[PASS] XTS deterministic OpenSSL comparison
+[PASS] XTS deterministic decryption
+[PASS] 1000 XTS/OpenSSL differential tests passed.
+[PASS] XTS in-place encryption/decryption
+[PASS] XTS tweak separation
+[PASS] XTS rejects data shorter than one block
+----------------------------------------
+[PASS] All AES-XTS tests passed.
+
+------------------------------------------------------------
+Running: make inspect-xts
+------------------------------------------------------------
+[PASS] AESENC detected in XTS.
+[PASS] AESDEC detected in XTS.
+[PASS] No VAES or PCLMUL detected in XTS.
+
+------------------------------------------------------------
+Building benchmark executables
+------------------------------------------------------------
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c src/aes_ref.c \
+	-o build/allbench_aes_ref.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c src/aes_ttable.c \
+	-o build/allbench_aes_ttable.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mssse3 -mno-aes -mno-pclmul \
+	-c src/aes_shuffle.c \
+	-o build/allbench_aes_shuffle.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -msse2 -mno-avx -mno-pclmul \
+	-c src/aes_aesni.c \
+	-o build/allbench_aes_aesni.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c bench/benchmark_aes_all.c \
+	-o build/benchmark_aes_all.o
+gcc \
+	build/allbench_aes_ref.o \
+	build/allbench_aes_ttable.o \
+	build/allbench_aes_shuffle.o \
+	build/allbench_aes_aesni.o \
+	build/benchmark_aes_all.o \
+	-o build/benchmark_aes_all
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c src/aes_ref.c \
+	-o build/ctrbench_aes_ref.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c src/aes_ttable.c \
+	-o build/ctrbench_aes_ttable.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -msse2 -mno-avx -mno-pclmul \
+	-c src/aes_aesni.c \
+	-o build/ctrbench_aes_aesni.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c src/aes_ctr.c \
+	-o build/ctrbench_aes_ctr.o
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-aes -mno-pclmul \
+	-c bench/benchmark_ctr.c \
+	-o build/benchmark_ctr.o
+gcc \
+	build/ctrbench_aes_ref.o \
+	build/ctrbench_aes_ttable.o \
+	build/ctrbench_aes_aesni.o \
+	build/ctrbench_aes_ctr.o \
+	build/benchmark_ctr.o \
+	-o build/benchmark_ctr
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -mpclmul -mssse3 -mno-avx \
+	-c bench/benchmark_gcm.c \
+	-o build/benchmark_gcm.o
+gcc \
+	build/aes_aesni.o \
+	build/aes_gcm_ref.o \
+	build/aes_gcm_pclmul.o \
+	build/benchmark_gcm.o \
+	-o build/benchmark_gcm
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -maes -msse2 -mno-avx -mno-pclmul \
+	-c bench/benchmark_xts.c \
+	-o build/benchmark_xts.o
+gcc \
+	build/aes_ref.o \
+	build/aes_aesni.o \
+	build/aes_xts.o \
+	build/benchmark_xts.o \
+	-o build/benchmark_xts
+
+------------------------------------------------------------
+Checking benchmark executables
+------------------------------------------------------------
+[PASS] AESENC detected.
+[PASS] PSHUFB detected.
+[PASS] No VAES or PCLMULQDQ detected.
+[PASS] AESENC detected.
+[PASS] No VAES or PCLMULQDQ detected.
+[PASS] AESENC detected in XTS benchmark.
+[PASS] AESDEC detected in XTS benchmark.
+
+============================================================
+[PASS] All final correctness and instruction checks passed.
+============================================================
