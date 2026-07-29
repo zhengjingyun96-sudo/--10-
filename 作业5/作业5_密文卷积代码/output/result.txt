@@ -1,0 +1,32 @@
+BFV-RNS context generated.
+Ring dimension: 8192
+
+Input matrix X:
+       1       2       3       4
+       5       6       7       8
+       9      10      11      12
+      13      14      15      16
+
+Kernel K:
+       1       2       3
+       4       5       6
+       7       8       9
+
+Plaintext convolution result:
+     348     393
+     528     573
+
+Decrypted encrypted convolution result:
+     348     393
+     528     573
+
+Operation statistics
+--------------------
+Non-trivial rotations : 8
+Ciphertext-plaintext multiplications : 9
+Ciphertext additions : 8
+Encryption time       : 4.990 ms
+Evaluation time       : 16.122 ms
+Decryption time       : 0.622 ms
+
+Verification: PASSED
