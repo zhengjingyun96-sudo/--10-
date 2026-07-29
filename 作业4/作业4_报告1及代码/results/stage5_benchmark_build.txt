@@ -1,0 +1,10 @@
+gcc -Iinclude -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O3 -fno-tree-vectorize -mno-avx -mno-avx2 -mno-avx512f \
+	-c bench/bench_sm3_x86.c \
+	-o build/bench_sm3_x86.o
+gcc \
+	build/sm3_ref.o \
+	build/sm3_avx2.o \
+	build/sm3_avx512.o \
+	build/bench_sm3_x86.o \
+	-o build/bench_sm3_x86
+[PASS] x86 benchmark build completed.

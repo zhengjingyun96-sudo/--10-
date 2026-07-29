@@ -1,0 +1,6 @@
+[PASS] AVX2 runtime add probe passed.
+[PASS] AVX512 runtime add probe passed.
+qemu-aarch64 \
+	-L /usr/aarch64-linux-gnu \
+	./build/probe_neon_arm64
+[PASS] ARM64 NEON runtime add probe passed.
