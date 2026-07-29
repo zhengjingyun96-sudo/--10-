@@ -1,0 +1,9 @@
+===== Assignment 5 =====
+Average evaluation time: 17.055 ms
+
+===== Assignment 6 =====
+Average evaluation time: 12.952 ms
+
+Rotation count: 8 -> 4
+Rotation reduction: 50.00%
+Evaluation-time reduction: 24.06%
